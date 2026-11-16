@@ -1,0 +1,4 @@
+include:
+  - forgejo/docker-compose.forgejo.yml
+  - compiler-explorer/docker-compose.compiler-explorer.yml
+  - dependency-track/docker-compose.dependency-track.yml

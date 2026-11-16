@@ -1,0 +1,21 @@
+services:
+  bentopdf:
+    extends:
+      file: ../../../common.yml
+      service: service-base
+    image: ghcr.io/alam00000/bentopdf-simple:v2.8.12
+    container_name: bentopdf
+    profiles: [bentopdf]
+    labels:
+      homepage.group: Public
+      homepage.name: bentopdf
+      homepage.weight: "40"
+      homepage.icon: bentopdf.png
+      homepage.href: https://bentopdf.${DOMAIN}/
+      homepage.description: BentoPDF
+    networks:
+      - bentopdf
+      - proxy
+
+networks:
+  bentopdf: {}

@@ -1,0 +1,68 @@
+services:
+  # Downloads the ZIM files for kiwix and openzim-mcp if they aren't there yet, then exits
+  kiwix-zim:
+    image: alpine:3.24.4
+    container_name: kiwix-zim
+    profiles: [local_ai]
+    extends:
+      file: ../../../common.yml
+      service: service-base
+    restart: "no"
+    volumes:
+      - kiwix_zim:/data
+      - ./download_zim.sh:/download_zim.sh:ro
+    command: [sh, /download_zim.sh]
+    networks:
+      - local-ai-internet
+
+  kiwix:
+    image: ghcr.io/kiwix/kiwix-serve:3.8.2
+    container_name: kiwix
+    profiles: [local_ai]
+    labels:
+      homepage.instance.private.group: Local AI
+      homepage.instance.private.name: kiwix
+      homepage.instance.private.weight: "50"
+      homepage.instance.private.icon: kiwix.png
+      homepage.instance.private.href: https://kiwix.${DOMAIN}/
+      homepage.instance.private.description: Offline documentation
+    extends:
+      file: ../../../common.yml
+      service: service-base
+    depends_on:
+      kiwix-zim:
+        condition: service_completed_successfully
+    command: ["*.zim"]
+    volumes:
+      - kiwix_zim:/data:ro
+    networks:
+      - local-ai
+
+  # Serves the same ZIM files to opencode over MCP
+  openzim-mcp:
+    image: ghcr.io/cameronrye/openzim-mcp:3.5.2
+    container_name: openzim-mcp
+    profiles: [local_ai]
+    extends:
+      file: ../../../common.yml
+      service: service-base
+    depends_on:
+      kiwix-zim:
+        condition: service_completed_successfully
+    env_file:
+      - ./openzim-mcp.env
+    volumes:
+      - kiwix_zim:/data:ro
+    networks:
+      - local-ai
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/readyz')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 120s
+      start_interval: 2s
+
+volumes:
+  kiwix_zim:
+    name: kiwix_zim

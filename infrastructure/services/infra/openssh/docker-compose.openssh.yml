@@ -1,0 +1,47 @@
+services:
+  # openssh: rsync access to the data, to Caddy's certificates and to the game servers
+  openssh:
+    image: linuxserver/openssh-server:10.3_p1-r2-ls245
+    container_name: openssh
+    profiles: [openssh]
+    restart: unless-stopped
+    env_file:
+      - ./openssh.env
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - TZ=${TZ:-Europe/Paris}
+    volumes:
+      - openssh_config:/config:rw
+      - ./config/authorized_keys:/authorized_ssh_keys:ro
+      - public_data:/public_data:rw
+      - private_data:/private_data:rw
+      - caddy_data:/caddy_data:ro
+      - caddy_config:/caddy_config:ro
+      - caddy_backup:/caddy_backup:rw
+      - 7daystodie_backup:/7daystodie_backup:rw
+      - 7daystodie_server_save:/7daystodie_server_save:rw
+      - 7daystodie_server_config_lgsm:/7daystodie_server_config_lgsm:rw
+      - 7daystodie_server_file:/7daystodie_server_file:rw
+      - 7daystodie_server_log:/7daystodie_server_log:rw
+      - minecraft_server_backup:/minecraft_server_backup:rw
+      - minecraft_server_data:/minecraft_server_data:rw
+      - minecraft_proxy_data:/minecraft_proxy_data:rw
+      - satisfactory_backup:/satisfactory_backup:rw
+      - satisfactory_server_config:/satisfactory_server_config:rw
+      - teamfortress2_backup:/teamfortress2_backup:rw
+      - teamfortress2_data:/teamfortress2_data:rw
+      - qbittorrent_config:/qbittorrent_config:rw
+    networks:
+      - openssh
+    security_opt:
+      - no-new-privileges:false
+    ports:
+      - ${LISTEN_ADDRESS:-0.0.0.0}:2222:2222
+
+volumes:
+  openssh_config:
+    name: openssh_config
+
+networks:
+  openssh: {}

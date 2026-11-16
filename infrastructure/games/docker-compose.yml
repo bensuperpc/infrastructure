@@ -1,0 +1,5 @@
+include:
+  - 7daystodie-server/docker-compose.yml
+  - minecraft-server/docker-compose.yml
+  - satisfactory-server/docker-compose.yml
+  - teamfortress2-server/docker-compose.yml

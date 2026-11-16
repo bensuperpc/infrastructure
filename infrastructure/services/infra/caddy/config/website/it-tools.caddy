@@ -1,0 +1,7 @@
+it-tools.{$DOMAIN} {
+	import public
+	reverse_proxy it-tools:8080
+	header {
+		import header_common
+	}
+}

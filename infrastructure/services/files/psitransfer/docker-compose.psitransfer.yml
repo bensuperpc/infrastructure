@@ -1,0 +1,32 @@
+services:
+  # psitransfer
+  psitransfer:
+    image: psitrax/psitransfer:v2.4.6
+    container_name: psitransfer
+    profiles: [psitransfer]
+    labels:
+      homepage.instance.private.group: Personal
+      homepage.instance.private.name: psitransfer
+      homepage.instance.private.weight: "80"
+      homepage.instance.private.icon: psitransfer.png
+      homepage.instance.private.href: https://transfer.${DOMAIN}/
+      homepage.instance.private.description: PsiTransfer
+    extends:
+      file: ../../../common.yml
+      service: service-base
+#    user: ${PUID:-1000}:${PGID:-1000} 
+    env_file:
+      - ./psitransfer.env
+    volumes:
+      - psitransfer_data:/data
+    networks:
+      - psitransfer
+      - proxy-private
+    read_only: true
+
+volumes:
+  psitransfer_data:
+    name: psitransfer_data
+
+networks:
+  psitransfer: {}

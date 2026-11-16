@@ -1,0 +1,21 @@
+services:
+  main_infrastructure:
+    container_name: main_infrastructure
+    profiles: [core]
+    image: alpine:3.24.4
+    volumes:
+      - public_data:/public_data:rw
+      - private_data:/private_data:rw
+    read_only: true
+    network_mode: none
+    extends:
+      file: ../../../common.yml
+      service: service-base
+    restart: "no"
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+    # Fix root permissions on mounted volumes
+    command: chown -R ${PUID:-1000}:${PGID:-1000} /public_data /private_data

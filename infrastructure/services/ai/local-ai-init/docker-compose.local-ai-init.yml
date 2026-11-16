@@ -1,0 +1,28 @@
+services:
+  # Fetches the Markdown docs that opencode and vscode-server mount at /docs
+  local-ai-init:
+    build:
+      context: ../../../images/dev
+      target: opencode
+      args:
+        HOST_UID: ${PUID:-1000}
+        HOST_GID: ${PGID:-1000}
+    image: infrastructure/local-ai-init
+    pull_policy: build
+    container_name: local-ai-init
+    profiles: [local_ai]
+    extends:
+      file: ../../../common.yml
+      service: service-base
+    restart: "no"
+    user: "0:0"
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+    volumes:
+      - ${LOCAL_AI_WORKSPACE:-local_ai_workspace}:/workspace
+      - ${LOCAL_AI_DOCS:-local_ai_docs}:/docs
+      - ./fetch_docs.sh:/fetch_docs.sh:ro
+    command: [bash, /fetch_docs.sh]
+    networks:
+      - local-ai-internet

@@ -1,0 +1,4 @@
+authelia.{$DOMAIN} {
+	import public
+	reverse_proxy authelia:9091
+}

@@ -1,4 +1,0 @@
-homepage.{$DOMAIN} {
-	import protected
-	redir https://www.{$DOMAIN}{uri} permanent
-}

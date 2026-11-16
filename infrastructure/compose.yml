@@ -1,0 +1,24 @@
+name: infrastructure
+
+include:
+  - services/infra/docker-compose.yml
+  - services/ai/docker-compose.yml
+  - services/dev/docker-compose.yml
+  - services/tools/docker-compose.yml
+  - services/files/docker-compose.yml
+  - services/media/docker-compose.yml
+  - services/web/docker-compose.yml
+  - games/docker-compose.yml
+
+networks:
+  # Caddy, Authelia, Homepage and acme-dns
+  core: {}
+  proxy: { name: proxy, internal: true }
+  proxy-private: { name: proxy-private, internal: true }
+  proxy-torrent: { name: proxy-torrent, internal: true }
+  proxy-compiler-explorer: { name: proxy-compiler-explorer, internal: true }
+
+volumes:
+  # Your data
+  public_data: { name: public_data }
+  private_data: { name: private_data }

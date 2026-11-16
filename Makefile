@@ -11,28 +11,22 @@
 #//                                                          //
 #//////////////////////////////////////////////////////////////
 
-#ADMIN_SERVICES := openssh
-# uptime-kuma
-#BLOG_SERVICES := wordpress
-#IA_SERVICES := open-webui
-#SHARING_SERVICES := privatebin
-# jellyfin
-# psitransfer picoshare projectsend dufs syncthing
-#UTILS_SERVICES := it-tools omni-tools cyberchef
-# homepage
-# stirlingpdf
-
 PROJECT_DIRECTORY := infrastructure
-CONFIG_DIRECTORY := presets
-# 7dtd minecraft satisfactory torrent local_ai tools
-CONFIGS := 7dtd
-#DOCKER_PROFILES := 
 
 include DockerCompose.mk
 
 .PHONY: init
 init:
 	python3 tools/init_secrets.py
+
+.PHONY: check
+check:
+	tools/check.sh
+
+.PHONY: acme-dns-register
+acme-dns-register:
+	$(COMPOSE) up -d --wait acme-dns
+	python3 tools/acme_dns_register.py
 
 .PHONY: caddy-root
 caddy-root:

@@ -1,9 +1,0 @@
-git.{$DOMAIN} {
-	import protected
-	reverse_proxy forgejo:3000
-}
-
-forgejo.{$DOMAIN} {
-	import protected
-	redir https://git.{$DOMAIN}{uri} permanent
-}

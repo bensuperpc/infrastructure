@@ -1,15 +1,12 @@
-ARG DEBIAN_DOCKER_TAG=trixie-20261104-slim
-ARG NODE_DOCKER_TAG=22.23.5-trixie-slim
-
-FROM debian:${DEBIAN_DOCKER_TAG} AS opencode
-
-ARG OPENCODE_VERSION=2.3.0
+FROM debian:trixie-20261123-slim AS opencode
+# renovate: datasource=github-releases depName=anomalyco/opencode extractVersion=^v(?<version>.+)$
+ARG OPENCODE_VERSION=2.4.3
 ARG HOST_UID=1000
 ARG HOST_GID=1000
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        build-essential ca-certificates clang clang-format clang-tidy clangd \
+        build-essential ca-certificates clang clang-format clang-tidy clangd libclang-rt-dev llvm \
         strace elfutils libasan8 libssl-dev bison \
         cmake curl gdb git ninja-build pkg-config ripgrep valgrind \
         ccache cppcheck gcovr hyperfine jq shellcheck yamllint \
@@ -58,7 +55,9 @@ CMD ["opencode", "serve", "--service", "--hostname", "0.0.0.0", "--port", "4096"
 
 FROM opencode AS code-server
 
-ARG CODE_SERVER_VERSION=4.145.2
+# renovate: datasource=github-releases depName=coder/code-server extractVersion=^v(?<version>.+)$
+ARG CODE_SERVER_VERSION=4.146.0
+# renovate: datasource=github-releases depName=vadimcn/codelldb extractVersion=^v(?<version>.+)$
 ARG CODELLDB_VERSION=1.12.3
 
 USER root
@@ -87,11 +86,12 @@ CMD ["code-server", "--bind-addr", "0.0.0.0:8443", "--extensions-dir", "/opt/cod
      "--disable-telemetry", "--disable-update-check", "/workspace"]
 
 
-FROM node:${NODE_DOCKER_TAG} AS node
+FROM node:22.23.5-trixie-slim AS node
 
 FROM opencode AS compiler-explorer
 
-ARG COMPILER_EXPLORER_VERSION=gh-20364
+# renovate: datasource=github-tags depName=compiler-explorer/compiler-explorer versioning=regex:^gh-(?<major>\d+)$
+ARG COMPILER_EXPLORER_VERSION=gh-21382
 
 USER root
 
