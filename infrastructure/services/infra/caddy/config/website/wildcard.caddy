@@ -1,5 +1,5 @@
-# Wildcard certificate: Caddy serves every subdomain with it instead of one certificate each.
-# Unknown subdomains go to the homepage.
+# With this block, Caddy uses one wildcard certificate for every subdomain instead of one certificate per site.
+# Unknown subdomains get redirected to the homepage.
 *.{$DOMAIN} {
 	import public
 	redir https://www.{$DOMAIN}

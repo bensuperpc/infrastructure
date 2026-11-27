@@ -1,8 +1,8 @@
 
 /*.tar.gz
 
-# Secrets: all in infrastructure/.env; the services' <name>.env files are tracked and read them as ${NAME}
 infrastructure/.env
 infrastructure/**/env/*.env
 infrastructure/services/infra/authelia/config/users_database.yml
 caddy-root.crt
+*.pyc

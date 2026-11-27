@@ -4,7 +4,7 @@ services:
     image: ghcr.io/docling-project/docling-serve-cpu:v1.39.0
     container_name: docling
     profiles: [local_ai]
-    # Memory cap: a heavy job cannot take all the RAM of the host
+    # Cap the memory so one heavy job can't eat all of the host's RAM
     mem_limit: 8g
     labels:
       homepage.instance.private.group: Local AI

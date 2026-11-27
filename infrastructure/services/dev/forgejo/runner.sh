@@ -1,5 +1,5 @@
 #!/bin/sh
-# Starts forgejo-runner once forgejo_runner_register has registered FORGEJO_RUNNER_SECRET in Forgejo.
+# Waits for forgejo_runner_register to register FORGEJO_RUNNER_SECRET in Forgejo, then starts forgejo-runner.
 set -eu
 
 trap 'exit 0' TERM INT

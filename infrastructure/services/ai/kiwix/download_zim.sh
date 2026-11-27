@@ -1,5 +1,6 @@
 #!/bin/sh
-# ZIM files, in /data, saved without their date. Already downloaded ones are kept: works offline.
+# Downloads the ZIM files into /data and drops the date from their names.
+# Files that are already there get skipped, so this still works offline.
 set -eu
 
 download() {
@@ -10,7 +11,7 @@ download() {
     mv "$zim.part" "$zim"
 }
 
-# devdocs: /data/devdocs_en_<name>.zim
+# devdocs, saved as /data/devdocs_en_<name>.zim
 for name in c cpp cmake gcc qt vulkan opengl gnu-make docker python pytest numpy git bash man \
     jq graphviz javascript markdown; do
     download "devdocs/devdocs_en_${name}_2026-10"

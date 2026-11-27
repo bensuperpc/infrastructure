@@ -1,0 +1,5 @@
+include:
+  - jellyfin/docker-compose.jellyfin.yml
+  - immich/docker-compose.immich.yml
+  - qbittorrent/docker-compose.qbittorrent.yml
+  - transmission/docker-compose.transmission.yml

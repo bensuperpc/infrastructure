@@ -36,7 +36,7 @@ access_control:
       - 'group:admins'
       - 'group:users'
       policy: one_factor
-    # Everything else, including opencode, vscode, compiler-explorer, docling and kroki: admins only
+    # Everything else is admins only, including opencode, vscode, compiler-explorer, docling and kroki
     - domain:
         - '*.{{ env "DOMAIN" }}'
       subject:

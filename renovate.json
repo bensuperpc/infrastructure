@@ -2,20 +2,20 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "timezone": "Europe/Paris",
-  "description": "Renovate GitHub App, at night only: no hourly limit, at most 10 open pull requests (prConcurrentLimit)",
+  "description": "Renovate GitHub App, only runs at night. No hourly limit, but no more than 10 open pull requests at once (prConcurrentLimit)",
   "schedule": ["* 0-5 * * *"],
   "prHourlyLimit": 0,
   "jenkins": {
     "enabled": false
   },
   "docker-compose": {
-    "description": "Also common.yml: image of backup-base",
+    "description": "Also scan common.yml, it holds the backup-base image",
     "managerFilePatterns": ["/(^|/)(?:docker-)?compose[^/]*\\.ya?ml$/", "/(^|/)common\\.yml$/"]
   },
   "customManagers": [
     {
       "customType": "regex",
-      "description": "Tool versions in the local Dockerfiles: ARG after a # renovate: comment",
+      "description": "Tool versions in the local Dockerfiles, read from the ARG right after a # renovate: comment",
       "managerFilePatterns": ["/(^|/)Dockerfile$/"],
       "matchStrings": [
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?(?: extractVersion=(?<extractVersion>\\S+))?\\s+ARG \\w+=(?<currentValue>\\S+)"
@@ -29,7 +29,7 @@
       "enabled": false
     },
     {
-      "description": "Database major upgrades need a dump and restore: by hand",
+      "description": "Major database upgrades need a dump and restore, so those are done by hand",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["postgres", "pgvector/pgvector", "ghcr.io/immich-app/postgres", "mariadb"],
       "matchUpdateTypes": ["major"],
@@ -78,7 +78,7 @@
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)_v\\d+\\.\\d+\\.\\d+-ls(?<build>\\d+)$"
     },
     {
-      "description": "Its -ls counter restarted (r2098-ls286 is older than r2098-ls10): upstream version only",
+      "description": "Its -ls counter was reset (r2098-ls286 is older than r2098-ls10), so only the upstream version is compared",
       "matchDatasources": ["docker"],
       "matchPackageNames": ["**/linuxserver/projectsend"],
       "versioning": "regex:^r(?<major>\\d+)-ls\\d+$"

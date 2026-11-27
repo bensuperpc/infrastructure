@@ -1,4 +1,4 @@
-# searxng-ai removes the results whose domain is not in this regex
+# searxng-ai drops every result whose domain doesn't match this regex
 - |
   (?x) ^(?!(.+\.)?(
     # Code hosting

@@ -1,0 +1,12 @@
+include:
+  # core: Caddy, acme-dns, Authelia, Homepage
+  - main/docker-compose.main.yml
+  - caddy/docker-compose.caddy.yml
+  - acme-dns/docker-compose.acme-dns.yml
+  - authelia/docker-compose.authelia.yml
+  - homepage/docker-compose.homepage.yml
+  # Admin
+  - openssh/docker-compose.openssh.yml
+  - uptime-kuma/docker-compose.uptime-kuma.yml
+  - dozzle/docker-compose.dozzle.yml
+  - argus/docker-compose.argus.yml

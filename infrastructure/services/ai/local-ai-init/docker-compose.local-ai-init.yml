@@ -1,5 +1,5 @@
 services:
-  # Fetches the Markdown docs read
+  # Fetches the Markdown docs that opencode and vscode-server mount at /docs
   local-ai-init:
     build:
       context: ../../../images/dev

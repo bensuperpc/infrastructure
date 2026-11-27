@@ -1,0 +1,6 @@
+include:
+  - dufs/docker-compose.dufs.yml
+  - picoshare/docker-compose.picoshare.yml
+  - projectsend/docker-compose.projectsend.yml
+  - psitransfer/docker-compose.psitransfer.yml
+  - syncthing/docker-compose.syncthing.yml

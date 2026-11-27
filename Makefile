@@ -23,7 +23,6 @@ init:
 check:
 	tools/check.sh
 
-# Online (TLS=acme-dns): start acme-dns, register Caddy's account (once) and print the CNAME to create
 .PHONY: acme-dns-register
 acme-dns-register:
 	$(COMPOSE) up -d --wait acme-dns

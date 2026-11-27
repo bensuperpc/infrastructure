@@ -1,5 +1,5 @@
 include:
-  # local_ai (vllm: own profile)
+  - code-server/docker-compose.vscode-server.yml
   - dind/docker-compose.dind.yml
   - docling/docker-compose.docling.yml
   - kiwix/docker-compose.kiwix.yml
@@ -18,3 +18,8 @@ volumes:
   local_ai_workspace: { name: local_ai_workspace }
   local_ai_docs: { name: local_ai_docs }
   dind_certs: { name: dind_certs }
+
+networks:
+  local-ai: { name: local-ai, internal: true }
+  local-ai-internet: { name: local-ai-internet }
+  dind-internal: { name: dind-internal, internal: true }

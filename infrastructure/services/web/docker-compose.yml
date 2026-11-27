@@ -1,0 +1,3 @@
+include:
+  - wordpress/docker-compose.wordpress.yml
+  - searxng/docker-compose.searxng.yml

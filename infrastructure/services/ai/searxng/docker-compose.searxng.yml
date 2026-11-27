@@ -26,7 +26,6 @@ services:
     extends:
       file: ../../../common.yml
       service: service-base
-    # Squid's logs in docker logs
     command: [--verbose]
     volumes:
       - ./config/squid.conf:/etc/squid/squid.conf:ro

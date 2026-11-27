@@ -1,5 +1,5 @@
 services:
-  # Downloads the ZIM files read by kiwix and openzim-mcp if missing, then exits
+  # Downloads the ZIM files for kiwix and openzim-mcp if they aren't there yet, then exits
   kiwix-zim:
     image: alpine:3.24.4
     container_name: kiwix-zim
@@ -38,7 +38,7 @@ services:
     networks:
       - local-ai
 
-  # The same ZIM files for opencode, as an MCP server
+  # Serves the same ZIM files to opencode over MCP
   openzim-mcp:
     image: ghcr.io/cameronrye/openzim-mcp:3.5.2
     container_name: openzim-mcp

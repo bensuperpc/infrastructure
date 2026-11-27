@@ -13,6 +13,6 @@ search:
     - html
     - json
 
-# Removes the results whose domain is not in hostnames-remove.yml
+# Drop the results from any domain that isn't in hostnames-remove.yml
 hostnames:
   remove: 'hostnames-remove.yml'

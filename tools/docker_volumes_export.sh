@@ -1,59 +1,35 @@
 #!/usr/bin/env bash
-
 set -euo pipefail
 
-volumes=(
-    7daystodie_backup
-    7daystodie_server_save
-    7daystodie_server_config_lgsm
-    7daystodie_server_log
-    7daystodie_server_file
-#    satisfactory_server_config
-#    satisfactory_backup
-    forgejo_data
-    wordpress_db
-    minecraft_proxy_data
-    minecraft_server_data
-    minecraft_server_backup
-    stirlingpdf_tessdata
-    wordpress
-#    wordpress_backup
-    projectsend_share
-    transmission_config
-#    public_data
-    projectsend_db
-    projectsend_config
-    openwebui_data
-    openwebui_postgres
-    opencode_home
-    vscode-server_home
-    local_ai_workspace
-    local_ai_docs
-    jellyfin_cache
-    caddy_backup
-    caddy_config
-    caddy_data
-    syncthing_config
-    openssh_config
-    qbittorrent_config
-    ollama_data
-    litellm_postgres
-    stirlingpdf_config
-    uptimekuma_data
-#    private_data
-    transmission_watch
-    privatebin_data
-    psitransfer_data
-    jellyfin_config
-    picoshare_data
-    forgejo_data    
-    forgejo_db
-    forgejo_certs
-    forgejo_runner
+EXCLUDE=(
+    public_data
+    private_data
+    kiwix_zim
+    vllm_cache
+    speaches_models
+    immich_model_cache
+    dind_certs
+    dind_data
+    forgejo_dind_data
+    satisfactory_server_config
+    satisfactory_backup
+    wordpress_backup
 )
+
+if [ "$#" -gt 0 ]; then
+    volumes=("$@")
+else
+    mapfile -t volumes < <(docker volume ls -q --filter label=com.docker.compose.project=infrastructure \
+        | grep -vxF -f <(printf '%s\n' "${EXCLUDE[@]}"))
+fi
 
 export_volume() {
     local volume="$1"
+    # docker run -v would silently create a missing volume
+    if ! docker volume inspect "$volume" > /dev/null 2>&1; then
+        echo "No volume named $volume" >&2
+        return 1
+    fi
     echo "Exporting volume: $volume to $(pwd)/$volume.tar.gz"
     docker run --rm -v "$volume:/source" -v "$(pwd):/dest" alpine sh -c 'apk add --no-cache tar && tar --numeric-owner -cpvzf /dest/"$0.tar.gz" -C /source .' "$volume"
 
@@ -65,10 +41,10 @@ import_volume() {
     docker run --rm -v "$volume:/dest" -v "$(pwd):/source" alpine sh -c 'apk add --no-cache tar && tar --numeric-owner -xpvzf /source/"$0.tar.gz" -C /dest' "$volume"
 }
 
-echo "Starting sync process..."
+echo "Exporting ${#volumes[@]} volume(s)..."
 
-for ((i=0; i < ${#volumes[@]}; i++)); do
-    export_volume "${volumes[$i]}"
+for volume in "${volumes[@]}"; do
+    export_volume "$volume"
 done
 
-echo "Sync process completed."
+echo "Export completed."

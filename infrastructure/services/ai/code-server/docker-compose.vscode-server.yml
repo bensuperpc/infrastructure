@@ -1,5 +1,5 @@
 services:
-  # VS Code in the browser, with the same tools as opencode; drives dind
+  # VS Code in the browser with the same tools as opencode.
   vscode-server:
     build:
       context: ../../../images/dev
