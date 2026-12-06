@@ -9,7 +9,7 @@ _This is my self-hosted setup, it's a big pile of open source services running i
 | Front door | Caddy 2 for HTTP and HTTPS, with one Let's Encrypt wildcard certificate obtained through acme-dns |
 | Login | Authelia, SSO in front of everything private |
 | Dashboards | Homepage, one public and one private. Services get onto them through their Docker labels |
-| AI (`local_ai`) | Ollama (on Vulkan), Open WebUI, LiteLLM, OpenCode, VS Code server, Kiwix, Docling, Kroki, Speaches for voice, and vLLM if you want it |
+| AI (`local_ai`) | Ollama (on Vulkan), Open WebUI, LiteLLM, OpenCode, VS Code server, Kiwix, Docling, Kroki, Speaches for voice, and vLLM or Strata |
 | Search | SearXNG, as a regular search engine and as the web search of `local_ai` |
 | Media | Jellyfin (my Netflix/Disney+), Immich for photos and videos (instead of Google Photos), qBittorrent and Transmission for torrents |
 | Dev | Forgejo (the Gitea fork) with its Actions runner, Compiler Explorer, Dependency-Track for SBOMs and vulnerability tracking |
@@ -46,7 +46,7 @@ flowchart LR
         opencode["OpenCode, VS Code server"]
         litellm["LiteLLM"]
         ollama["Ollama (GPU)"]
-        vllm["vLLM (optional)"]
+        vllm["vLLM, Strata (optional)"]
         aitools["SearXNG, Kiwix, Docling, Speaches"]
     end
 
@@ -62,7 +62,7 @@ flowchart LR
     caddy -- "after login" --> privsites
     caddy -- "after login" --> openwebui & opencode
     openwebui --> ollama & litellm & aitools
-    opencode --> ollama & aitools
+    opencode --> ollama & aitools & vllm
     litellm --> vllm
     internet -- "game ports" --> games
     internet -- "2222" --> ssh

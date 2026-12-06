@@ -1,0 +1,41 @@
+services:
+  # Strata: MoE inference engine (experts split between GPU and RAM, MTP drafting), one model per container
+  strata:
+    image: ghcr.io/niko1221/strata:0.2.27-rocm-gfx120x
+    container_name: strata
+    profiles: [strata]
+    labels:
+      homepage.instance.private.group: Local AI
+      homepage.instance.private.name: strata
+      homepage.instance.private.weight: "90"
+      homepage.instance.private.icon: mdi-chip
+      homepage.instance.private.href: https://strata.${DOMAIN}/
+      homepage.instance.private.description: Strata chat and monitor, optional
+    extends:
+      file: ../../../common.yml
+      service: service-base
+    devices:
+      - /dev/kfd
+      - /dev/dri
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+    shm_size: 2gb
+    stop_grace_period: 2m
+    env_file:
+      - ./strata.env
+    volumes:
+      - strata_data:/data
+    networks:
+      - local-ai
+      - local-ai-internet
+    healthcheck:
+      test: [CMD, /opt/strata/healthcheck.sh]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 7200s
+      start_interval: 5s
+
+volumes:
+  strata_data:
+    name: strata_data

@@ -1,6 +1,6 @@
 services:
   ollama:
-    image: ollama/ollama:0.40.19
+    image: ollama/ollama:0.40.21
     container_name: ollama
     profiles: [local_ai]
     extends:

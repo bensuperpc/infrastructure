@@ -30,6 +30,7 @@ Each one has its own folder under `infrastructure/services/<category>/` (or `inf
 | `local_ai` | `kroki.<DOMAIN>` | Authelia | Diagrams from text |
 | `local_ai` | - | - | Ollama, Speaches for voice, SearXNG for the AI's web searches, Docker in Docker for OpenCode and VS Code server |
 | `vllm` | - | - | vLLM, optional, runs together with `local_ai` |
+| `strata` | `strata.<DOMAIN>` | Authelia | Strata, optional, runs together with `local_ai`: chat and monitor page |
 
 ## Dev (`services/dev`)
 

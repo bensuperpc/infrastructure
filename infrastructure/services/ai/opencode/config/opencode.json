@@ -6,9 +6,33 @@
   "model": "ollama/{env:OLLAMA_MODEL}",
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
-    { "action": "provider.use", "resource": "ollama", "effect": "allow" }
+    { "action": "provider.use", "resource": "ollama", "effect": "allow" },
+    { "action": "provider.use", "resource": "strata", "effect": "allow" }
   ],
   "providers": {
+    "strata": {
+      "name": "Strata",
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
+        "baseURL": "http://strata:8080/v1",
+        "apiKey": "{env:STRATA_API_KEY}",
+        "headerTimeout": 1800000,
+        "chunkTimeout": 7200000
+      },
+      "models": {
+        "strata": {
+          "name": "Strata ({env:STRATA_MODEL})",
+          "limit": {
+            "context": 32768,
+            "output": 8192
+          },
+          "body": {
+            "max_tokens": 16384,
+            "reasoning_effort": "high"
+          }
+        }
+      }
+    },
     "ollama": {
       "name": "Ollama",
       "package": "aisdk:@ai-sdk/openai-compatible",

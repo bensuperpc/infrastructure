@@ -11,6 +11,7 @@ include:
   - open-webui/docker-compose.open-webui.yml
   - searxng/docker-compose.searxng.yml
   - speaches/docker-compose.speaches.yml
+  - strata/docker-compose.strata.yml
   - vllm/docker-compose.vllm.yml
 
 volumes:

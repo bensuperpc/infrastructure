@@ -43,22 +43,22 @@ class SecretsInit:
         self.print_todo(env)
 
     def update_env(self) -> None:
-        """First run: copy the whole example. Later runs: append only the missing keys."""
-        existing = read_env(self.env_file)
+        text = self.env_file.read_text() if self.env_file.exists() else ""
+        text, filled = re.subn(r"^[A-Za-z_]\w*=__GENERATE(?:_\d+)?__$", lambda m: generate(m[0]), text, flags=re.M)
+        existing = dict(KEY_RE.findall(text))
         lines = self.env_example.read_text().splitlines()
         if existing:
             lines = [line for line in lines if (m := KEY_RE.match(line)) and m[1] not in existing]
         lines = [generate(line) for line in lines]
 
-        if lines:
-            text = self.env_file.read_text() if self.env_file.exists() else ""
+        if lines or filled:
             if text and not text.endswith("\n"):
                 text += "\n"
-            self.env_file.write_text(text + "\n".join(lines) + "\n")
+            self.env_file.write_text(text + "".join(line + "\n" for line in lines))
         self.env_file.chmod(0o600)
 
         added = sum(bool(KEY_RE.match(line)) for line in lines)
-        print(f"{self.rel(self.env_file)}: {added} key(s) added.")
+        print(f"{self.rel(self.env_file)}: {added} key(s) added" + (f", {filled} placeholder(s) generated." if filled else "."))
 
     def create_users_db(self, env: dict[str, str]) -> None:
         digest = self.hash_password(self.authelia_image(), env["AUTHELIA_ADMIN_PASSWORD"])
