@@ -1,7 +1,7 @@
 services:
   # syncthing
   syncthing:
-    image: linuxserver/syncthing:v2.1.7-ls238
+    image: linuxserver/syncthing:v2.2.0-ls240
     container_name: syncthing
     profiles: [syncthing]
     labels:

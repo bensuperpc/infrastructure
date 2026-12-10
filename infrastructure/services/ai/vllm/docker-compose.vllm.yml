@@ -1,9 +1,9 @@
 services:
   # Shared vLLM service for Hugging Face models (AWQ, GPTQ, FP8...)
   vllm:
-    # image: vllm/vllm-openai-cpu:v0.34.0
-    # image: vllm/vllm-openai:v0.34.0
-    image: vllm/vllm-openai-rocm:v0.34.0
+    # image: vllm/vllm-openai-cpu:v0.35.0
+    # image: vllm/vllm-openai:v0.35.0
+    image: vllm/vllm-openai-rocm:v0.35.0
     container_name: vllm
     profiles: [vllm]
     extends:

@@ -1,7 +1,7 @@
 services:
   # Strata: MoE inference engine (experts split between GPU and RAM, MTP drafting), one model per container
   strata:
-    image: ghcr.io/niko1221/strata:0.2.27-rocm-gfx120x
+    image: ghcr.io/niko1221/strata:0.2.29-rocm-gfx120x
     container_name: strata
     profiles: [strata]
     labels:

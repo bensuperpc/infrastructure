@@ -49,7 +49,7 @@ COMPOSE_PROFILES=core,local_ai,openssh
 [Apps](apps.md) lists every profile. A few profiles cover more than one app:
 
 - `core` is Caddy, acme-dns, Authelia and Homepage. The websites need these, the game servers don't.
-- `local_ai` is Ollama, Open WebUI, LiteLLM, OpenCode, VS Code server, Kiwix, Docling, Kroki, SearXNG (for the AI) and Speaches. They depend on each other, so they share one profile.
+- `local_ai` is Ollama, Open WebUI, LiteLLM, OpenCode, VS Code server, Kiwix, Docling, Kroki, SearXNG (for the AI) and Speaches. They depend on each other, so they share one profile, see the [local_ai README](../infrastructure/services/ai/README.md).
 - `vllm`, `strata` and `teamfortress2_backup` are optional extras for `local_ai` and Team Fortress 2.
 
 Under the hood, `make` just runs `docker compose` in the repo's `infrastructure/` folder. You can do the same yourself:

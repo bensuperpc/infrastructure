@@ -20,7 +20,7 @@ services:
       - 8.8.8.8
 
   mcp-searxng-proxy:
-    image: docker.io/ubuntu/squid:7.2-26.04_edge
+    image: docker.io/ubuntu/squid:7.7-26.10_edge
     container_name: mcp-searxng-proxy
     profiles: [local_ai]
     extends:
@@ -35,7 +35,7 @@ services:
       - mcp-searxng-internet
 
   mcp-searxng:
-    image: isokoliuk/mcp-searxng:2.12.0
+    image: isokoliuk/mcp-searxng:2.13.0
     container_name: mcp-searxng
     profiles: [local_ai]
     extends:

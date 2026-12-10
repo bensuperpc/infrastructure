@@ -1,7 +1,7 @@
 services:
   # OpenAI-compatible proxy that openwebui uses for external APIs (OpenAI, Anthropic...) and Ollama. It also handles keys and spend tracking
   litellm:
-    image: ghcr.io/berriai/litellm:v1.112.0
+    image: ghcr.io/berriai/litellm:v1.113.1
     container_name: litellm
     profiles: [local_ai]
     labels:

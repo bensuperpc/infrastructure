@@ -63,7 +63,7 @@
   "instructions": ["/etc/opencode/instructions.md"],
   "agents": {
     "lite": {
-      "description": "Light mode, about 2k tokens of context instead of 13k - reads files and /docs, no shell, no edits, no web",
+      "description": "Light mode, about 2k tokens of context instead of 10k - reads files and /docs, no shell, no edits, no web",
       "mode": "primary",
       "steps": 12,
       "model": "ollama/{env:OLLAMA_MODEL}#lite",
@@ -116,6 +116,9 @@
   },
   "permissions": [
     { "action": "webfetch", "resource": "*", "effect": "deny" },
+    { "action": "execute", "resource": "*", "effect": "deny" },
+    { "action": "automation_*", "resource": "*", "effect": "deny" },
+    { "action": "opencode_*", "resource": "*", "effect": "deny" },
     { "action": "shell", "resource": "docker *", "effect": "ask" },
     { "action": "skill", "resource": "*", "effect": "deny" },
     { "action": "skill", "resource": "boost", "effect": "allow" },

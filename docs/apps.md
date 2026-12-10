@@ -19,6 +19,8 @@ Each one has its own folder under `infrastructure/services/<category>/` (or `inf
 
 ## AI (`services/ai`)
 
+Setup and details are in the [local_ai README](../infrastructure/services/ai/README.md).
+
 | Profile | Address | Access | Description |
 | ------- | ------- | ------ | ----------- |
 | `local_ai` | `openwebui.<DOMAIN>` | Authelia, users | Open WebUI: chat and RAG on top of Ollama |
