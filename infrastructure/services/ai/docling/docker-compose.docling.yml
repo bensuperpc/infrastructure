@@ -1,7 +1,7 @@
 services:
   # Converts PDF, Word, PowerPoint... to Markdown, for openwebui and opencode
   docling:
-    image: ghcr.io/docling-project/docling-serve-cpu:v1.41.0
+    image: ghcr.io/docling-project/docling-serve-cpu:v1.42.0
     container_name: docling
     profiles: [local_ai]
     # Cap the memory so one heavy job can't eat all of the host's RAM

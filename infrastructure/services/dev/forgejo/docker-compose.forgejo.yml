@@ -1,7 +1,7 @@
 services:
   # forgejo
   forgejo:
-    image: codeberg.org/forgejo/forgejo:17.0.2
+    image: codeberg.org/forgejo/forgejo:17.0.3
     container_name: forgejo
     profiles: [forgejo]
     labels:
@@ -46,7 +46,7 @@ services:
 
   # forgejo-runner: Docker in Docker for the jobs, with TLS
   docker-in-docker:
-    image: code.forgejo.org/oci/docker:29-dind@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679
+    image: code.forgejo.org/oci/docker:29-dind@sha256:637dfe00c0d4978768f4037864ecf8cb35f7a7ca6125f588fda21846f324141f
     container_name: docker_dind
     profiles: [forgejo]
     hostname: docker
@@ -68,7 +68,7 @@ services:
       start_interval: 2s
 
   forgejo_runner_register:
-    image: codeberg.org/forgejo/forgejo:17.0.2
+    image: codeberg.org/forgejo/forgejo:17.0.3
     container_name: forgejo_runner_register
     profiles: [forgejo]
     restart: unless-stopped

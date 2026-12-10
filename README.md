@@ -86,7 +86,8 @@ make up
 | [Installation](docs/installation.md) | Requirements, ports, starting and stopping, apps and profiles, Docker networks |
 | [Configuration](docs/configuration.md) | `infrastructure/.env`, the domain, local testing, the wildcard certificate |
 | [Apps](docs/apps.md) | Every app: its profile, its subdomain, and who can access it |
-| [Services](docs/services.md) | First-time setup for the services that need it: Authelia, local_ai, Forgejo, OpenSSH... |
+| [Services](docs/services.md) | First-time setup for the services that need it: Authelia, Forgejo, OpenSSH... |
+| [local_ai](infrastructure/services/ai/README.md) | The AI services: what runs, first-time setup, Ollama models, vLLM, checks |
 | [Maintenance](docs/maintenance.md) | Updates with Renovate, adding or removing an app, Docker volumes and their export |
 | [Sources](docs/sources.md) | Projects and tutorials I used |
 

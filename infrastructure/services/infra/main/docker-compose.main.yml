@@ -2,7 +2,7 @@ services:
   main_infrastructure:
     container_name: main_infrastructure
     profiles: [core]
-    image: alpine:3.24.4
+    image: alpine:3.25.0
     volumes:
       - public_data:/public_data:rw
       - private_data:/private_data:rw

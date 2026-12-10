@@ -1,7 +1,7 @@
 services:
   # argus
   argus:
-    image: releaseargus/argus:0.40.2
+    image: releaseargus/argus:0.42.0
     container_name: argus
     profiles: [argus]
     labels:

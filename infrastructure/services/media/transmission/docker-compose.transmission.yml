@@ -1,7 +1,7 @@
 services:
   # transmission
   transmission:
-    image: lscr.io/linuxserver/transmission:4.1.4-r0-ls372
+    image: lscr.io/linuxserver/transmission:4.1.4-r0-ls373
     container_name: transmission
     profiles: [transmission]
     labels:

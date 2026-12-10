@@ -33,34 +33,7 @@ ssh -p 2222 admin@<DOMAIN>
 
 ## local_ai
 
-Once everything is downloaded (about 20 GB), the `local_ai` app runs fully offline. Ollama needs a GPU with Vulkan (AMD or Intel, through `/dev/dri`). vLLM and Strata are optional and need an AMD GPU with ROCm (`/dev/kfd` and `/dev/dri`).
-
-| Service | Role | First access |
-| --- | --- | --- |
-| Open WebUI | Chat, RAG, voice | Whoever creates the first account becomes admin |
-| OpenCode | Coding agent with offline docs (Kiwix) | `docker exec opencode opencode pair --url https://opencode.<DOMAIN>` |
-| VS Code server | Editor | Password: `VSCODE_SERVER_PASSWORD` |
-| LiteLLM | Proxy for external APIs (OpenAI, Anthropic...) | `litellm.<DOMAIN>`, `admin` / `LITELLM_UI_PASSWORD` |
-| Ollama | Local models (`OLLAMA_MODEL`, `EMBEDDING_MODEL`) | Pull the models first, see below |
-| Speaches | Speech to text and text to speech (CPU) | - |
-| vLLM | Hugging Face models (`VLLM_MODEL`), optional, profile `vllm` | Has to be added in LiteLLM, see below |
-| Strata | Faster engine for MoE models (`STRATA_MODEL`), optional, profile `strata` | `strata.<DOMAIN>` (chat and monitor, asks for `STRATA_API_KEY`) |
-
-Open WebUI and OpenCode can't reach the internet directly. Their web searches go through SearXNG, and only to the domains in [whitelist.txt](../infrastructure/services/ai/searxng/config/whitelist.txt).
-
-Ollama doesn't download any model by itself. You pull them yourself, either from the Ollama library or as GGUF files from Hugging Face:
-
-```bash
-docker exec ollama ollama pull qwen3.8:27b
-docker exec ollama ollama pull qwen4:35b-a3b-q4_K_M
-docker exec ollama ollama pull nomic-embed-text-v2-moe # Mandatory embedding model
-docker exec ollama ollama pull gemma4:12b
-docker exec ollama ollama pull qwen3.5:9b
-docker exec ollama ollama pull hf.co/byteshape/Qwen3.8-27B-GGUF:IQ4_XS-3.84bpw
-docker exec ollama ollama pull hf.co/bartowski/Qwen4-35B-A3B-GGUF:Q6_K_L
-```
-
-vLLM (profile `vllm`) isn't declared in LiteLLM, so you add it by hand. Once the `vllm` container is healthy, go to `litellm.<DOMAIN>`, then *Models* > *Add Model*. Pick the *OpenAI-Compatible Endpoints* provider, and use `VLLM_MODEL` as the model, `http://vllm:8000/v1` as the API base and `VLLM_API_KEY` as the API key.
+It has its own page, [local_ai](../infrastructure/services/ai/README.md): the services, the first-time setup, the Ollama models and vLLM in LiteLLM.
 
 ## Team Fortress 2 - Steam GSLT
 
